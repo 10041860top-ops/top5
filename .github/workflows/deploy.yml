@@ -7,19 +7,11 @@ on:
       - master
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  contents: write
 
 jobs:
   build-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency: ci-${{ github.ref }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎️
@@ -36,14 +28,8 @@ jobs:
           npm install
           npm run build
 
-      - name: Setup Pages ⚙️
-        uses: actions/configure-pages@v4
-
-      - name: Upload Pages Artifact 📤
-        uses: actions/upload-pages-artifact@v3
+      - name: Deploy 🚀
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
-          path: apps/ui/ingestion-ui/dist
-
-      - name: Deploy to GitHub Pages 🚀
-        id: deployment
-        uses: actions/deploy-pages@v4
+          folder: apps/ui/ingestion-ui/dist
+          branch: gh-pages
