@@ -17,23 +17,16 @@ jobs:
       - name: Checkout 🛎️
         uses: actions/checkout@v4
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v3
-        with:
-          version: 8
-
       - name: Setup Node.js ⚙️
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'pnpm'
-          cache-dependency-path: apps/ui/ingestion-ui/pnpm-lock.yaml
 
       - name: Install and Build 🔧
         run: |
           cd apps/ui/ingestion-ui
-          pnpm install
-          pnpm run build
+          npm install
+          npm run build
 
       - name: Deploy 🚀
         uses: JamesIves/github-pages-deploy-action@v4
